@@ -52,6 +52,7 @@ python art/cloth.py out/ui out/cats          # docs/ui
 bash art/run.sh tile.py out 256              # the felt tile
 bash art/run.sh faces.py out/faces acorn beachball can gift hedgehog hive ladybug pumpkin sailboat squirrel yarn snail clover wagasa scallop tulip
 python art/tiles.py out out/faces            # docs/tiles
+python art/tiles.py out out/faces --gallery  # docs/tiles/gallery.webp, 55 faces (render every id in kit/tiles.json first)
 bash art/run.sh scenes.py out 6 tall --save  # out/6-tall.blend
 ```
 

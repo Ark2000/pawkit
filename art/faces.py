@@ -2,15 +2,16 @@
 import sys,os,time
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from bits import *
-import props
+import props,land
+land.view.notes=[]
 out,*only=sys.argv[sys.argv.index('--')+1:]
 turns=dict(can=0,duck=.5,robin=.5,snail=.0,hedgehog=.5,sailboat=.0,wagasa=.0,squirrel=.5,crab=0,gift=.45)
-lean=dict(ladybug=48,scallop=20,crab=38,beachball=20,yarn=22,pumpkin=24)
+lean=dict(ladybug=48,scallop=20,crab=38,beachball=20,yarn=22,pumpkin=24,starfish=62,mushroomhouse=14)
 for name in only:
     t=time.time()
     try:
         a=math.radians(lean.get(name,18));plate(256,256,1.,96,lean=lean.get(name,18),key=2.8,strength=1.05)
-        getattr(props,name)(300,**dict(yarn=dict(color=0x9a86dd,loose=False),snail=dict(shell=0x7fc96b,skin=0xf0c090),gift=dict(color=0x3fb09a)).get(name,{})).put((0,0,0),1.,turns.get(name,0));bpy.context.view_layer.update()
+        getattr(props,name)(300,**dict(yarn=dict(color=0x9a86dd,loose=False),snail=dict(shell=0x7fc96b,skin=0xf0c090),gift=dict(color=0x3fb09a),crescent=dict(color=0xffc23d,shine=.35),glowflower=dict(color=0x8fb0ff,shine=.5)).get(name,{})).put((0,0,0),1.,turns.get(name,0));bpy.context.view_layer.update()
         q=[]
         for o in bpy.context.scene.objects:
             if o.name.startswith('part'):
