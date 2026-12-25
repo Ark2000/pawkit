@@ -195,23 +195,25 @@ export function sound(settings,song=()=>0,make=()=>new Context({latencyHint:'int
       run([-4,-2,0,2,4,6],.055,.13,{name:'glass',delay:pans.length*gap+.1,wet:1.1})
       run([-4,0,3,5],.09,.12,{name:voice(size),delay:pans.length*gap+.1,wet:.9})
     },
-    // Something soft drops into something soft.
+    // Plush brushes against plush: a short breath of air without any low tone.
     puff(pan){
       if(!ready())return
       if(!notes.has('puff')){
-        const rate=ctx.sampleRate,data=new Float32Array(Math.round(rate*.24)),made=ctx.createBuffer(1,data.length,rate)
-        let turn=0,air=0
+        const rate=ctx.sampleRate,data=new Float32Array(Math.round(rate*.26)),made=ctx.createBuffer(1,data.length,rate)
+        const pole=hz=>1-Math.exp(-2*Math.PI*hz/rate),high=pole(1500),low=pole(450)
+        let a=0,b=0,c=0,d=0
         for(let i=0;i<data.length;i++){
           const s=i/rate
-          turn+=2*Math.PI*(75+255*Math.exp(-s*22))/rate
-          air+=(Math.random()*2-1-air)*.12
-          data[i]=(Math.sin(turn)*.75*Math.exp(-s*17)+air*1.5*Math.max(0,1-s/.17)**3)*Math.min(1,s*500)*Math.min(1,(.24-s)*60)
+          // Noise between two bounds, each of them soft on the ear.
+          a+=(Math.random()*2-1-a)*high;b+=(a-b)*high
+          c+=(b-c)*low;d+=(b-c-d)*low
+          data[i]=(b-c-d)*2.6*Math.sin(Math.PI*Math.min(1,s/.05)/2)**2*Math.exp(-s*15)*(1+.35*Math.sin(s*170))*Math.min(1,(.26-s)*25)
         }
         made.copyToChannel(data,0);notes.set('puff',made)
       }
       const source=ctx.createBufferSource()
-      source.buffer=notes.get('puff');source.playbackRate.value=.92+Math.random()*.16
-      start(source,.62,pan,0,.12)
+      source.buffer=notes.get('puff');source.playbackRate.value=.9+Math.random()*.2
+      start(source,.5,pan,0,.15)
     },
     purr(on,pan=0){
       if(!on){
