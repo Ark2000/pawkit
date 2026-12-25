@@ -29,13 +29,26 @@ Games load pictures and music while running, straight from this site, and bundle
 | `air.js`, `fx.js` | Clouds, butterflies, lamps and smoke. Petals, sparks, hearts and seeds. `makeFx(canvas, frame, behind)` paints the weather on a canvas of its own when `behind` is given |
 | `garden.js` | Plants that keep the score |
 | `sound.js`, `voices.js`, `tune.js` | Synthesized instruments that follow the chords of the music |
-| `music.js` | Looping tracks that fade into each other |
+| `music.js` | Two pieces for every place. One is picked at random, and they take turns after a while |
 | `clock.js`, `motion.js` | One frame loop for everything, and the switch that keeps things still |
 | `names.js` | Names of cats |
 | `long.json` | Shapes of the long cats, head first, and their coats |
 | `sprites.js`, `base.js` | The sheet of small pictures, and where this kit is served |
 
-`tune.js` lists tempo and roots of each music loop. Replacing a loop requires updating its entry. Run `npm test` to check that every note stays in key.
+`tune.js` lists tempo and roots of the first loop of each place. Replacing a loop requires updating its entry. The second loop, named `-2`, has to fit the first root of its place from start to end. Run `npm test` to check that every note stays in key.
+
+## Music
+
+The loops named `-2` are written note by note in `art/music` and played with recordings of real instruments. In an empty folder (needs numpy, scipy, soundfile, ffmpeg and about 700 MB):
+
+```sh
+python <pawkit>/art/music/get.py             # recordings and their pitches
+python <pawkit>/art/music/songs.py           # checks the scores for wrong and clashing notes
+python <pawkit>/art/music/band.py meadow     # meadow-2.wav, .mp3 and .mid. Also sakura coast forest snow moon
+python <pawkit>/art/music/maple.py maple-2   # the piece for the maple valley has a player of its own
+```
+
+Recordings: [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE), [VCSL](https://github.com/sgossner/VCSL), [Karoryfer x bigcat cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello), [D. Smolken's double bass](https://github.com/sfzinstruments/dsmolken.double-bass) and the [FreePats classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), all CC0. The steel-string guitar in `maple-2` is [FSS from FreePats](https://freepats.zenvoid.org/Guitar/steel-acoustic-guitar.html) (GPL with an exception for compositions).
 
 ## Pictures
 

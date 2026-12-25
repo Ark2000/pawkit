@@ -23,5 +23,5 @@ show('Heads','row',['long/heads.webp'])
 show('Plants','small',places.map(n=>'plants/'+n+'.webp'))
 show('Cloth','small',['cushion','pill','label','panel','cord','weave','knob','hand','heart-0','heart-1','cat','paws'].map(n=>'ui/'+n+'.webp'))
 show('Sheets','row',['bits.webp','quilt.webp'])
-show('Music','',['meadow','sakura','coast','forest','maple','snow','moon'].map(n=>'music/'+n+'.mp3'))
+show('Music','',['meadow','sakura','coast','forest','maple','snow','moon'].flatMap(n=>['music/'+n+'.mp3','music/'+n+'-2.mp3']))
 </script></body></html>

@@ -1,5 +1,8 @@
 import {base} from './base.js'
 const tracks=['meadow','sakura','coast','forest','maple','snow','moon']
+// Every place has two pieces. The second one, named -2 and written in
+// art/music, keeps to one scale from start to end.
+const enough=75
 
 // Reuse two players so rapid level changes never accumulate audio streams.
 export function musicControl(button,settings,persist,t,musicGain,slider){
@@ -19,9 +22,10 @@ export function musicControl(button,settings,persist,t,musicGain,slider){
     audio.volume=1
     audio.addEventListener('play',label)
     audio.addEventListener('pause',label)
+    audio.addEventListener('timeupdate',()=>heard(audio))
     return audio
   }
-  let track=player(),previous,theme,frame
+  let track=player(),previous,theme,frame,second,coming,last=0,played=0
   settings.music??=!settings.muted
   function label(){
     slider('bgm',settings.music)
@@ -32,6 +36,7 @@ export function musicControl(button,settings,persist,t,musicGain,slider){
   }
   function finish(){
     cancelAnimationFrame(frame)
+    if(coming){coming=null;second=!second}
     previous?.pause()
     mix(1)
   }
@@ -54,6 +59,34 @@ export function musicControl(button,settings,persist,t,musicGain,slider){
       else finish()
     }
     step()
+  }
+  const url=()=>base+'music/'+tracks[theme-5]+(second?'-2':'')+'.mp3'
+  // A piece ends where it begins. There, after a while, the other one takes over.
+  function heard(audio){
+    if(audio!==track)return
+    const now=audio.currentTime
+    if(now<last-1){
+      played+=last
+      if(played>enough)turn()
+    }
+    last=now
+  }
+  function turn(){
+    if(coming||previous&&!previous.paused)return
+    const next=coming=previous??=player()
+    second=!second
+    next.src=url()
+    setVolume(next,0)
+    // The old piece simply goes on if the browser refuses the new one.
+    next.play().then(()=>{
+      if(coming!==next)return
+      coming=null
+      ;[previous,track]=[track,next]
+      last=played=0
+      fade()
+    }).catch(()=>{
+      if(coming===next){coming=null;second=!second}
+    })
   }
   function sync(){
     if(document.hidden||!settings.music)pause()
@@ -91,9 +124,11 @@ export function musicControl(button,settings,persist,t,musicGain,slider){
     finish()
     if(theme)[previous,track]=[track,previous??player()]
     theme=size
-    track.src=base+'music/'+tracks[size-5]+'.mp3'
+    second=Math.random()<.5
+    last=played=0
+    track.src=url()
     sync()
   }
   // Effects follow the harmony of whatever is playing right now.
-  return {musicTheme,sync,position:()=>track.paused?0:track.currentTime}
+  return {musicTheme,sync,position:()=>track.paused||(coming?!second:second)?0:track.currentTime}
 }
