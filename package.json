@@ -1,0 +1,10 @@
+{
+  "name": "pawkit",
+  "version": "1.0.0",
+  "description": "Felt landscapes, cats, cloth and sound shared by small cozy games",
+  "type": "module",
+  "exports": {"./*": "./kit/*"},
+  "scripts": {"test": "node kit/tune.test.js"},
+  "author": "",
+  "private": true
+}

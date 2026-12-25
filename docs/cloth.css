@@ -1,0 +1,79 @@
+/* Landscape, garden and cloth interface, shared by every game of the kit. A game
+   links this sheet before its own. */
+@property --accent{syntax:"<color>";inherits:true;initial-value:#ffc962}
+@property --logo{syntax:"<color>";inherits:true;initial-value:#ef8143}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#493427;--cream:#fffdf4;color:var(--ink);font:700 16px/1.35 ui-rounded,"Trebuchet MS","Microsoft Yahei",sans-serif;transition:--accent 1s,--logo 1s}
+body{position:relative;margin:0;min-height:100svh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#cfe8c4}
+/* The landscape. A tall picture hangs from the top and stands on the bottom at
+   once. The two halves meet behind the board, so any height fits. */
+.meadow,.land,.land:before,.land:after{position:absolute;inset:0;pointer-events:none}
+.meadow{z-index:-1;overflow:hidden}
+.land{background:linear-gradient(var(--wide-wash));transition:opacity 1.2s;opacity:0}
+.land.here,.land:first-child{opacity:1}
+.land:before,.land:after{content:"";background:var(--wide) 50% 60%/cover;opacity:0;transition:opacity .9s}
+.land:before{display:none}
+.here:before,.here:after{opacity:1}
+@media(max-aspect-ratio:1/1){
+  .land{background:linear-gradient(var(--tall-wash))}
+  .land:before,.land:after{background:var(--tall) 50% 100%/100% auto}
+  .land:after{background-position:50% 0;-webkit-mask-image:linear-gradient(#000 70vw,transparent 95vw);mask-image:linear-gradient(#000 70vw,transparent 95vw)}
+  .land:before{display:block}
+}
+@media(max-aspect-ratio:425/1000){.land:before,.land:after{background-size:auto 100%}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+/* Scenery */
+#garden i{position:absolute;width:clamp(44px,4.9svh + .8vw,76px);aspect-ratio:3/4;background-size:300%;translate:-50%;transform-origin:50% 88%;transform:scale(0);transition:transform 1s cubic-bezier(.25,1.75,.45,1)}
+#garden i.up{transform:rotate(var(--lean)) scale(var(--big))}
+[data-size="11"] #garden i{width:24px;transform-origin:50% 50%}
+/* Controls */
+header,nav,.status,button,strong,.status b{display:flex;align-items:center;gap:8px}
+header{padding:18px clamp(18px,4vw,64px);width:100%}
+strong{margin-right:auto;letter-spacing:-1.5px;font-size:clamp(23px,4vw,32px);font-weight:1000}
+strong span{line-height:1.1;text-shadow:0 0 2px #fffdf4,0 0 4px #fffdf4,0 0 7px #fffdf4,0 0 11px #fffdf4}
+svg{width:1.35em;height:1.35em;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3;fill:none}
+.paw{flex:none;width:1.45em;aspect-ratio:1;rotate:-14deg;background:url(ui/paws.webp) calc((var(--n,5) - 5)*100%/6) 0/700%;filter:drop-shadow(0 1px 1.5px #3b201066)}
+/* Everything to press or read is sewn from the cloth of the board. The pictures
+   hold only light and shade, so any color can lie below. `--k` scales the edge
+   of a cushion, and `--tone` colors it. */
+button,#note,#purr,.status b,#card,#volume,dialog,.shell,.shell:before{background:url(ui/weave.webp) 0 0/36px var(--tone);border:1px solid transparent}
+button{--tone:#fbf1dc;--seam:#cfae82;--k:1;position:relative;color:inherit;border-radius:calc(18px*var(--k));border-image:url(ui/cushion.webp) 96 fill/calc(24px*var(--k)) stretch;box-shadow:0 3px color-mix(in srgb,var(--tone),#5b3218 46%),0 5px 5px #3b20104d,0 9px 13px #3b201026;justify-content:center;cursor:pointer;font:inherit;text-shadow:0 1px #ffffff8c;padding:9px 15px;min-width:42px;transition:transform .22s cubic-bezier(.3,2,.4,1),box-shadow .15s;touch-action:manipulation}
+button:after{content:"";position:absolute;inset:calc(5px*var(--k));border:1.5px dashed var(--seam);border-radius:calc(13px*var(--k));pointer-events:none}
+button svg{filter:drop-shadow(0 1px #ffffff80)}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(3px) scale(.95);box-shadow:0 0 color-mix(in srgb,var(--tone),#5b3218 46%),0 1px 2px #3b201066}
+button:disabled{--tone:#e6dac4;--seam:#c5b293;color:#a48c76;box-shadow:0 3px #b8a389,0 5px 5px #3b201033;cursor:default;transform:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#levels,#hint,.go,#volume button[aria-pressed=true]{--tone:var(--accent);--seam:#fffdf4d9}
+#mixer,#lang,#help,#close,#volume button{--h:42px;height:var(--h);min-width:var(--h);padding:0;border-radius:calc(var(--h)/2);border-image:url(ui/pill.webp) 82 fill/calc(var(--h)*.488) stretch}
+:is(#mixer,#lang,#help,#close,#volume button):after{inset:calc(var(--h)*.118);border-radius:calc(var(--h)/2)}
+#lang{padding:0 14px}
+#volume,#card,dialog{--tone:#fdf5e4;color:var(--ink);border-radius:26px;border-image:url(ui/panel.webp) 120 fill/30px stretch;outline:1.5px dashed #d3b48a;outline-offset:-9px;box-shadow:0 4px #b98a5c,0 8px 9px #3b201040,0 18px 30px #3b201038}
+#volume{position:absolute;inset:72px clamp(10px,4vw,64px) auto auto;margin:0;width:min(310px,94vw);padding:20px}
+#volume>div{display:flex;align-items:center;gap:15px}
+#volume>div+div{margin-top:10px}
+#volume label{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;font-size:15px}
+#volume:popover-open{animation:pop .42s cubic-bezier(.22,1.5,.46,1)}
+#motionLabel{font-size:15px}
+#volume output{color:#805236;font-variant-numeric:tabular-nums}
+#volume [aria-pressed=true] :is(.slash,#silent),#sound[aria-pressed=false] #waves{display:none}
+/* A sewing button slides along a groove. */
+[type=range]{--groove:linear-gradient(#5a32182e,#5a321800 60%),linear-gradient(90deg,var(--accent) var(--at),#e3d2b2 0);grid-column:1/-1;-webkit-appearance:none;appearance:none;background:none;margin:0;width:100%;height:34px;cursor:pointer;touch-action:none}
+[type=range]::-webkit-slider-runnable-track{height:11px;border-radius:6px;background:var(--groove);box-shadow:inset 0 1px 2.5px #4b2a1280,0 1px #fff}
+[type=range]::-moz-range-track{height:11px;border-radius:6px;background:var(--groove);box-shadow:inset 0 1px 2.5px #4b2a1280,0 1px #fff}
+[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:29px;height:29px;margin-top:-9px;border:0;border-radius:50%;background:url(ui/knob.webp) center/108%;box-shadow:0 2px 4px #3b201080}
+[type=range]::-moz-range-thumb{width:29px;height:29px;border:0;border-radius:50%;background:url(ui/knob.webp) center/108%;box-shadow:0 2px 4px #3b201080}
+/* Words on the landscape lie on little sewn labels. */
+#note,#purr,.status b{--tone:#fdf3e0;border-radius:12px;border-image:url(ui/label.webp) 56 fill/14px stretch;box-shadow:0 1.5px #cfae82,0 3px 5px #3b201038}
+.face{width:1.75em;aspect-ratio:1;background:url(ui/cat.webp) center/contain}
+/* Dialog */
+dialog{padding:27px;width:min(91vw,430px);max-height:85svh;overscroll-behavior:contain}
+dialog[open]{animation:pop .42s cubic-bezier(.22,1.5,.46,1)}
+dialog::backdrop{background:#38200e52}
+@keyframes pop{from{transform:scale(.8) translateY(14px);opacity:0}}
+#close{--h:36px;float:right;font-size:21px}
+.go,.other{width:100%;margin:18px 0 5px;padding:13px 17px}
+.other{margin-top:9px}
+h2{margin:0 0 22px;font-size:23px}
+[data-size="6"]{--n:6}[data-size="7"]{--n:7}[data-size="8"]{--n:8}[data-size="9"]{--n:9}[data-size="10"]{--n:10}[data-size="11"]{--n:11}
+.still :is(*,:before,:after){transition:none!important;animation:none!important}

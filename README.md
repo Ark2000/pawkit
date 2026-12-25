@@ -1,0 +1,58 @@
+# Pawkit
+
+Felt landscapes, cats, cloth and sound for small cozy games. [Look at everything](https://ark2000.github.io/pawkit/).
+
+Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch) and [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile).
+
+| Folder | Content |
+| --- | --- |
+| `docs/` | Pictures, music and `cloth.css`, served by GitHub Pages |
+| `kit/` | The code that brings them to life: weather, particles, garden, instruments, music |
+| `art/` | Blender scripts, and the same models as `.blend` files in `art/models/` |
+
+## Use it in a game
+
+Games load pictures and music while running, straight from this site, and bundle the code when they are built.
+
+1. Clone this repository next to the game. `git clone --filter=blob:none --sparse https://github.com/Ark2000/pawkit && cd pawkit && git sparse-checkout set kit docs` leaves out the 300 MB of models.
+2. Add `"pawkit": "file:../pawkit"` to the dependencies of the game and import what it needs, such as `import {sound} from 'pawkit/sound.js'`.
+3. Link `../pawkit/cloth.css` before the style sheet of the game. Other files are at `../pawkit/...` too, because all games share one site.
+4. Run `python serve.py` here and open `http://127.0.0.1:8123/<game>/`. It serves the `docs/` of every folder next to this one under the same addresses as online.
+
+**Published files never change.** Games that are already online depend on them, and their bundles know where each picture lies on a sheet. A new or better picture gets a new name. Rules may be added to `cloth.css`, but existing ones affect every game.
+
+## Code
+
+| File | Content |
+| --- | --- |
+| `places.js` | The seven landscapes, their names and colors. Numbered 5 to 11, after the board sizes of Pawpatch |
+| `air.js`, `fx.js` | Clouds, butterflies, lamps and smoke. Petals, sparks, hearts and seeds. `makeFx(canvas, frame, behind)` paints the weather on a canvas of its own when `behind` is given |
+| `garden.js` | Plants that keep the score |
+| `sound.js`, `voices.js`, `tune.js` | Synthesized instruments that follow the chords of the music |
+| `music.js` | Looping tracks that fade into each other |
+| `clock.js`, `motion.js` | One frame loop for everything, and the switch that keeps things still |
+| `names.js` | Names of cats |
+| `sprites.js`, `base.js` | The sheet of small pictures, and where this kit is served |
+
+`tune.js` lists tempo and roots of each music loop. Replacing a loop requires updating its entry. Run `npm test` to check that every note stays in key.
+
+## Pictures
+
+Each script renders with Blender (`BLENDER` overrides the path) and has a Python counterpart that packs the result.
+
+```sh
+bash art/some.sh out 1 128 6-tall 6-wide     # landscapes
+bash art/run.sh bits.py out/bits             # small pictures
+python art/pack.py out out/bits              # docs/land, docs/plants, docs/bits.webp
+bash art/run.sh board.py out/board           # pieces of the quilt
+bash art/run.sh cats.py out/cats             # cats
+python art/quilt.py out/board out/cats       # docs/quilt.webp
+bash art/run.sh ui.py out/ui                 # cloth, buttons, hearts
+python art/cloth.py out/ui out/cats          # docs/ui
+bash art/run.sh tile.py out 256              # the felt tile
+bash art/run.sh faces.py out/faces acorn beachball can gift hedgehog hive ladybug pumpkin sailboat squirrel yarn snail clover wagasa scallop tulip
+python art/tiles.py out out/faces            # docs/tiles
+bash art/run.sh scenes.py out 6 tall --save  # out/6-tall.blend
+```
+
+The cloth holds only light and shade, so any color can lie below it.
