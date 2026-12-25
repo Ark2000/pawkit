@@ -2,7 +2,7 @@
 
 Felt landscapes, cats, cloth and sound for small cozy games. [Look at everything](https://ark2000.github.io/pawkit/).
 
-Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch), [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile), [Pawstuff · 猫猫塞塞](https://github.com/Ark2000/pawstuff) and [Pawyarn · 猫猫绕线](https://github.com/Ark2000/pawyarn).
+Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch), [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile), [Pawstuff · 猫猫塞塞](https://github.com/Ark2000/pawstuff), [Pawyarn · 猫猫绕线](https://github.com/Ark2000/pawyarn) and [Pawsaw · 猫猫拼图](https://github.com/Ark2000/pawsaw).
 
 | Folder | Content |
 | --- | --- |
@@ -71,6 +71,8 @@ bash art/run.sh cats.py out/heads white lilac # two more heads
 bash art/run.sh long.py out/long             # long cats in 20 shapes and 9 coats
 python art/longs.py out/long out/heads       # docs/long
 bash art/run.sh box.py boxes.json out/box    # boxes for them, one outline and place each
+bash art/run.sh jigsaw.py out 5a 1 150       # square pictures with whole cats from kitty.py, for Pawsaw
+python art/jigsaws.py out ../pawsaw          # packs all 21 of them
 bash art/run.sh scenes.py out 6 tall --save  # out/6-tall.blend
 ```
 
