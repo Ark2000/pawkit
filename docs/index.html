@@ -15,7 +15,7 @@ const show=(title,cls,files)=>{
   document.body.append(h,box)
 }
 const places=[5,6,7,8,9,10,11]
-show('Landscapes','land',places.flatMap(n=>['land/'+n+'-tall-2.webp','land/'+n+'-wide-2.webp']))
+show('Landscapes','land',places.flatMap(n=>['land/'+n+'-tall.webp','land/'+n+'-wide.webp']))
 show('Tiles and cats','row',['tiles/faces.webp','tiles/cats.webp'])
 show('Tile','small',['tile','shade','glow','eyes'].map(n=>'tiles/'+n+'.webp'))
 show('Long cats','small',['orange-l5','siamese-i4','calico-w5','tuxedo-u5','gray-t5','cream-n5','brown-p5','white-x5','lilac-f5'].map(n=>'long/'+n+'.webp'))

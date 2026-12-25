@@ -61,6 +61,6 @@ bash art/run.sh box.py boxes.json out/box    # boxes for them, one outline and p
 bash art/run.sh scenes.py out 6 tall --save  # out/6-tall.blend
 ```
 
-The landscapes in `docs/land` that end in `-2` are the renders painted over by ChatGPT. `python art/repaint.py old new` matches their colors to the renders and saves them. The first renders stay for games that still use them.
+Pictures in `docs/land` that end in `-2` are a repaint that no game uses any more.
 
 The cloth holds only light and shade, so any color can lie below it.
