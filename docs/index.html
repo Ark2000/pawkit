@@ -7,7 +7,7 @@ h1{margin:0 0 6px;font-size:32px}h2{margin:34px 0 12px;font-size:20px}p{margin:0
 div{display:flex;flex-wrap:wrap;gap:12px;align-items:end}figure{margin:0;font-size:12px;font-weight:600;max-width:100%}
 img{display:block;max-width:100%;border-radius:10px}.land img{height:190px}.small img{height:110px}.row img{width:min(1100px,100%)}audio{width:230px}
 </style></head><body>
-<h1>Pawkit</h1><p>Felt landscapes, cats, tiles, cloth and music, shared by <a href="../pawpatch/">Pawpatch</a>, <a href="../pawpile/">Pawpile</a> and <a href="../pawstuff/">Pawstuff</a>. Models and code are on <a href="https://github.com/Ark2000/pawkit">GitHub</a>.</p>
+<h1>Pawkit</h1><p>Felt landscapes, cats, tiles, cloth and music, shared by <a href="../pawpatch/">Pawpatch</a>, <a href="../pawpile/">Pawpile</a>, <a href="../pawstuff/">Pawstuff</a> and <a href="../pawyarn/">Pawyarn</a>. Models and code are on <a href="https://github.com/Ark2000/pawkit">GitHub</a>.</p>
 <script>
 const show=(title,cls,files)=>{
   const h=document.createElement('h2'),box=document.createElement('div');h.textContent=title;box.className=cls
@@ -15,7 +15,7 @@ const show=(title,cls,files)=>{
   document.body.append(h,box)
 }
 const places=[5,6,7,8,9,10,11]
-show('Landscapes','land',places.flatMap(n=>['land/'+n+'-tall.webp','land/'+n+'-wide.webp']))
+show('Landscapes','land',places.flatMap(n=>['land/'+n+'-tall-2.webp','land/'+n+'-wide-2.webp']))
 show('Tiles and cats','row',['tiles/faces.webp','tiles/cats.webp'])
 show('Tile','small',['tile','shade','glow','eyes'].map(n=>'tiles/'+n+'.webp'))
 show('Long cats','small',['orange-l5','siamese-i4','calico-w5','tuxedo-u5','gray-t5','cream-n5','brown-p5','white-x5','lilac-f5'].map(n=>'long/'+n+'.webp'))

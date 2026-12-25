@@ -2,7 +2,7 @@
 
 Felt landscapes, cats, cloth and sound for small cozy games. [Look at everything](https://ark2000.github.io/pawkit/).
 
-Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch), [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile) and [Pawstuff · 猫猫塞塞](https://github.com/Ark2000/pawstuff).
+Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch), [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile), [Pawstuff · 猫猫塞塞](https://github.com/Ark2000/pawstuff) and [Pawyarn · 猫猫绕线](https://github.com/Ark2000/pawyarn).
 
 | Folder | Content |
 | --- | --- |
@@ -60,5 +60,7 @@ python art/longs.py out/long out/heads       # docs/long
 bash art/run.sh box.py boxes.json out/box    # boxes for them, one outline and place each
 bash art/run.sh scenes.py out 6 tall --save  # out/6-tall.blend
 ```
+
+The landscapes in `docs/land` that end in `-2` are the renders painted over by ChatGPT. `python art/repaint.py old new` matches their colors to the renders and saves them. The first renders stay for games that still use them.
 
 The cloth holds only light and shade, so any color can lie below it.

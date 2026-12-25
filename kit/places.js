@@ -1,5 +1,6 @@
 // Every place has its own picture. Tall windows and wide ones
-// get their own composition, made in Blender by art/scenes.py.
+// get their own composition, made in Blender by art/scenes.py and then painted
+// over by an image model, see art/repaint.py.
 import washes from './wash.json'
 import {base} from './base.js'
 const places=[
@@ -13,6 +14,8 @@ const places=[
 ]
 const $=q=>document.querySelector(q),tall=matchMedia('(max-aspect-ratio:1/1)')
 let place
+// Games may fetch the picture of the next place early.
+export const pictureOf=(n,shape)=>base+'land/'+n+'-'+shape+'-2.webp'
 export const placeName=(n,t)=>t(places[n-5][0],places[n-5][1])
 // Places are numbered 5 to 11, after the board sizes of Pawpatch.
 export function travel(n){
@@ -23,7 +26,7 @@ export function travel(n){
   root.style.setProperty('--accent',accent);root.style.setProperty('--logo',logo)
   $('meta[name=theme-color]').content=washes[n].tall[0]
   // The colors of the picture stand in until it has arrived.
-  const land=document.createElement('div'),url=shape=>base+'land/'+n+'-'+shape+'.webp'
+  const land=document.createElement('div'),url=shape=>pictureOf(n,shape)
   land.className='land'
   for(const shape of ['tall','wide']){
     land.style.setProperty('--'+shape,'url('+url(shape)+')')
