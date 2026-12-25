@@ -2,7 +2,7 @@
 
 Felt landscapes, cats, cloth and sound for small cozy games. [Look at everything](https://ark2000.github.io/pawkit/).
 
-Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch) and [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile).
+Used by [Pawpatch · 猫猫拼布](https://github.com/Ark2000/pawpatch), [Pawpile · 猫猫叠叠](https://github.com/Ark2000/pawpile) and [Pawstuff · 猫猫塞塞](https://github.com/Ark2000/pawstuff).
 
 | Folder | Content |
 | --- | --- |
@@ -32,13 +32,14 @@ Games load pictures and music while running, straight from this site, and bundle
 | `music.js` | Looping tracks that fade into each other |
 | `clock.js`, `motion.js` | One frame loop for everything, and the switch that keeps things still |
 | `names.js` | Names of cats |
+| `long.json` | Shapes of the long cats, head first, and their coats |
 | `sprites.js`, `base.js` | The sheet of small pictures, and where this kit is served |
 
 `tune.js` lists tempo and roots of each music loop. Replacing a loop requires updating its entry. Run `npm test` to check that every note stays in key.
 
 ## Pictures
 
-Each script renders with Blender (`BLENDER` overrides the path) and has a Python counterpart that packs the result.
+Each script renders with Blender (`BLENDER` overrides the path) and has a Python counterpart that packs the result. Give Blender absolute paths on Windows.
 
 ```sh
 bash art/some.sh out 1 128 6-tall 6-wide     # landscapes
@@ -53,6 +54,10 @@ bash art/run.sh tile.py out 256              # the felt tile
 bash art/run.sh faces.py out/faces acorn beachball can gift hedgehog hive ladybug pumpkin sailboat squirrel yarn snail clover wagasa scallop tulip
 python art/tiles.py out out/faces            # docs/tiles
 python art/tiles.py out out/faces --gallery  # docs/tiles/gallery.webp, 55 faces (render every id in kit/tiles.json first)
+bash art/run.sh cats.py out/heads white lilac # two more heads
+bash art/run.sh long.py out/long             # long cats in 20 shapes and 9 coats
+python art/longs.py out/long out/heads       # docs/long
+bash art/run.sh box.py boxes.json out/box    # boxes for them, one outline and place each
 bash art/run.sh scenes.py out 6 tall --save  # out/6-tall.blend
 ```
 

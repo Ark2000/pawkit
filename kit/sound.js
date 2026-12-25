@@ -195,6 +195,24 @@ export function sound(settings,song=()=>0,make=()=>new Context({latencyHint:'int
       run([-4,-2,0,2,4,6],.055,.13,{name:'glass',delay:pans.length*gap+.1,wet:1.1})
       run([-4,0,3,5],.09,.12,{name:voice(size),delay:pans.length*gap+.1,wet:.9})
     },
+    // Something soft drops into something soft.
+    puff(pan){
+      if(!ready())return
+      if(!notes.has('puff')){
+        const rate=ctx.sampleRate,data=new Float32Array(Math.round(rate*.24)),made=ctx.createBuffer(1,data.length,rate)
+        let turn=0,air=0
+        for(let i=0;i<data.length;i++){
+          const s=i/rate
+          turn+=2*Math.PI*(75+255*Math.exp(-s*22))/rate
+          air+=(Math.random()*2-1-air)*.12
+          data[i]=(Math.sin(turn)*.75*Math.exp(-s*17)+air*1.5*Math.max(0,1-s/.17)**3)*Math.min(1,s*500)*Math.min(1,(.24-s)*60)
+        }
+        made.copyToChannel(data,0);notes.set('puff',made)
+      }
+      const source=ctx.createBufferSource()
+      source.buffer=notes.get('puff');source.playbackRate.value=.92+Math.random()*.16
+      start(source,.62,pan,0,.12)
+    },
     purr(on,pan=0){
       if(!on){
         if(!rumble)return

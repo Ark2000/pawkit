@@ -14,6 +14,8 @@ coats=[
   dict(name='calico',fur=0xfff0dc,stripe=0xf07a22,kind='calico'),
   dict(name='siamese',fur=0xf6dfbd,stripe=0x4d312a,kind='points')
 ]
+# Two that only the long cats of long.py have.
+more=[dict(name='white',fur=0xfffaf3,stripe=0xfffaf3,kind='solid'),dict(name='lilac',fur=0xc79cab,stripe=0xc79cab,kind='solid')]
 def body(p):
     'A loaf: a round top, full cheeks and a flat bottom.'
     q=p.copy();low=np.clip(-q[:,2],0,1)
@@ -139,7 +141,8 @@ def lid(path):
 
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:];out,only=args[0],args[1:]
-    for c in coats:
+    for c in coats+more:
+        if not only and c in more:continue
         if only and only!=['--save'] and c['name'] not in only:continue
         cat(c,out+'/cat-'+c['name']+'.png');tail(c,out+'/tail-'+c['name']+'.png')
     eye(out+'/eye.png');lid(out+'/lid.png')
